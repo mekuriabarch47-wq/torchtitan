@@ -94,6 +94,29 @@ You may want to see how the model is defined or how parallelism techniques are a
 
 One can choose to install `torchtitan` from a stable release, a nightly build, or directly run the source code. Please [install PyTorch](https://pytorch.org/get-started/locally/) before proceeding.
 
+
+### Local development and tests (CPU)
+
+For working from a **git checkout** on Linux, WSL, or macOS, use a virtual environment.
+
+cd torchtitan
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -U pip setuptools wheel
+pip install --pre torch --index-url https://download.pytorch.org/whl/nightly/cpu
+pip install --pre "torchdata>=0.8.0" --extra-index-url https://download.pytorch.org/whl/nightly/cpu
+USE_CPP=0 pip install --pre torchao --index-url https://download.pytorch.org/whl/nightly/cpu
+
+pip install -r .ci/docker/requirements.txt
+pip install -r .ci/docker/requirements-dev.txt
+pip install -e .
+pytest tests/unit_tests -vv --cov=. --cov-report=xml --durations=20
+```
+
+You can omit `--cov=. --cov-report=xml` if you do not need coverage.
+
+
 ### Stable releases
 One can install the latest [stable release](https://github.com/pytorch/torchtitan/releases) of `torchtitan` via `pip` or `conda`.
 ```sh
